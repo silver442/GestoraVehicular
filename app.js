@@ -1,159 +1,132 @@
 // --- 1. CONFIGURACIÓN INICIAL ---
-// Esperamos a que todo el HTML esté cargado
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 2. BASE DE DATOS (Tus hechos de Prolog) ---
-    // Esta es la información que guardaremos en Local Storage
-    const datosIniciales = {
-        usuarios: [
-            {
-                nombre: 'juan',
-                sueldo: 4000,
-                score: 'bueno',
-                tipoVehiculo: 'sedan',
-                uso: 'personal',
-                edad: 35,
-                antiguedad: 5
-            },
-            {
-                nombre: 'maria',
-                sueldo: 6000,
-                score: 'regular',
-                tipoVehiculo: 'suv',
-                uso: 'personal',
-                edad: 40,
-                antiguedad: 8
-            },
-            {
-                nombre: 'pedro',
-                sueldo: 8000,
-                score: 'bueno',
-                tipoVehiculo: 'camioneta',
-                uso: 'personal',
-                edad: 30,
-                antiguedad: 6
-            }
-        ],
-        montoMaximo: {
-            sedan: 20000,
-            suv: 30000,
-            camioneta: 25000
-        },
-        tasaInteres: {
-            bueno: 5,
-            regular: 10
-        }
-    };
+    // --- 2. LEEMOS LA SESIÓN ACTIVA ---
+    // (El "Guardián" en sistema.html ya confirmó que la sesión existe)
+    const sesion = JSON.parse(sessionStorage.getItem('sesionActiva'));
+    // Capitalizamos el nombre para el saludo: "Samantha"
+    const nombreEmpleado = sesion.usuario.charAt(0).toUpperCase() + sesion.usuario.slice(1);
 
-    // --- 3. FUNCIONES DE LOCAL STORAGE ---
-
-    // Función para "sembrar" los datos si no existen
-    function inicializarBaseDeDatos() {
-        if (!localStorage.getItem('dbFinanciamiento')) {
-            localStorage.setItem('dbFinanciamiento', JSON.stringify(datosIniciales));
-            console.log('Base de datos inicializada en Local Storage.');
-        }
-    }
-
-    // Función para LEER la base de datos
+    // --- 3. FUNCIÓN DE LOCAL STORAGE ---
+    // Función para LEER la base de datos de CLIENTES
     function getDB() {
         return JSON.parse(localStorage.getItem('dbFinanciamiento'));
     }
 
     // --- 4. SELECCIÓN DE ELEMENTOS DEL HTML ---
-    const inputNombre = document.getElementById('nombre');
+    const inputNombreCliente = document.getElementById('nombre'); // Campo para el cliente
     const inputMonto = document.getElementById('monto');
     const pResultado = document.getElementById('resultado');
+    const spanWelcome = document.getElementById('welcome-user'); // Saludo
 
     const btnVerificar = document.getElementById('btn-verificar');
     const btnConsultar = document.getElementById('btn-consultar');
     const btnListar = document.getElementById('btn-listar');
     const btnLimpiar = document.getElementById('btn-limpiar');
+    const btnLogout = document.getElementById('btn-logout'); // Botón de salir
 
     // --- 5. LÓGICA DE NEGOCIO (Tus reglas de Prolog) ---
 
-    function verificarFinanciamiento(nombreUsuario, monto) {
+    // Esta función evalúa al CLIENTE (juan, maria, pedro)
+    function verificarFinanciamiento(nombreCliente, monto) {
         const db = getDB();
         if (!db) return "Error: La base de datos no está inicializada.";
 
-        const usuario = db.usuarios.find(u => u.nombre === nombreUsuario.toLowerCase());
-        if (!usuario) return "Usuario no registrado";
+        // Buscamos al cliente en minúsculas
+        const cliente = db.usuarios.find(u => u.nombre === nombreCliente.toLowerCase());
+        if (!cliente) return "Cliente no registrado";
         
         if (isNaN(monto) || monto <= 0) return "Por favor, ingresa un monto válido.";
 
-        // Aplicamos todas las reglas de Prolog
-        const sueldoAdecuado = usuario.sueldo >= 3500;
-        const scoreAdecuado = (usuario.score === 'bueno' || usuario.score === 'regular');
-        const tipoAdecuado = ['sedan', 'suv', 'camioneta'].includes(usuario.tipoVehiculo);
-        const usoAdecuado = usuario.uso === 'personal';
+        // % Evaluación del sueldo adecuado
+        const sueldoAdecuado = cliente.sueldo >= 3500;
 
-        const maxPorVehiculo = db.montoMaximo[usuario.tipoVehiculo];
-        const maxPorSueldo = usuario.sueldo * 5;
+        // % Evaluación del score de crédito adecuado
+        const scoreAdecuado = (cliente.score === 'bueno' || cliente.score === 'regular');
+
+        // % Evaluación del tipo de vehículo adecuado
+        const tipoAdecuado = ['sedan', 'suv', 'camioneta'].includes(cliente.tipoVehiculo);
+        
+        // % Evaluación del uso adecuado
+        const usoAdecuado = cliente.uso === 'personal';
+
+        // % Monto máximo de financiación
+        const maxPorVehiculo = db.montoMaximo[cliente.tipoVehiculo];
+        const maxPorSueldo = cliente.sueldo * 5;
         const montoMaximoAdecuado = (monto <= maxPorVehiculo && monto <= maxPorSueldo);
 
         // Decisión final
         if (sueldoAdecuado && scoreAdecuado && tipoAdecuado && usoAdecuado && montoMaximoAdecuado) {
-            const tasa = db.tasaInteres[usuario.score];
-            const plazo = (usuario.sueldo >= 4000) ? 5 : 3;
+            // % Calcular tasa y periodo
+            const tasa = db.tasaInteres[cliente.score];
+            const plazo = (cliente.sueldo >= 4000) ? 5 : 3;
             
             return `Aprobado: Tasa ${tasa}%, Plazo ${plazo} años`;
         } else {
             // Damos retroalimentación más específica
             if (!sueldoAdecuado) return "No elegible: Sueldo insuficiente.";
             if (!montoMaximoAdecuado) return `No elegible: Monto excede el máximo permitido (Max: $${Math.min(maxPorVehiculo, maxPorSueldo)}).`;
-            return "No es elegible para financiamiento (Score o uso)";
+            if (!scoreAdecuado) return "No elegible: Score de crédito no es 'bueno' o 'regular'.";
+            return "No es elegible para financiamiento (Revisar score o uso del vehículo)";
         }
     }
 
-    function consultarUsuario(nombreUsuario) {
+    // Consulta datos del CLIENTE
+    function consultarUsuario(nombreCliente) {
         const db = getDB();
-        const usuario = db.usuarios.find(u => u.nombre === nombreUsuario.toLowerCase());
+        // Buscamos al cliente en minúsculas
+        const cliente = db.usuarios.find(u => u.nombre === nombreCliente.toLowerCase());
 
-        if (usuario) {
-            return `Usuario: ${usuario.nombre}, Edad: ${usuario.edad}, Ingreso: $${usuario.sueldo}, Antigüedad: ${usuario.antiguedad} años.`;
+        if (cliente) {
+            return `Cliente: ${cliente.nombre}, Edad: ${cliente.edad}, Ingreso: $${cliente.sueldo}, Antigüedad: ${cliente.antigüedad} años.`;
         } else {
-            return "Usuario no registrado";
+            return "Cliente no registrado";
         }
     }
 
+    // Lista los CLIENTES
     function listarUsuarios() {
         const db = getDB();
         const nombres = db.usuarios.map(u => u.nombre);
-        return `Usuarios registrados: ${nombres.join(', ')}.`;
+        return `Clientes registrados: ${nombres.join(', ')}.`;
     }
 
+    // Limpia los campos de entrada
     function limpiarCampos() {
-        inputNombre.value = '';
+        inputNombreCliente.value = '';
         inputMonto.value = '';
         pResultado.textContent = 'Resultado aparecerá aquí';
     }
 
     // --- 6. CONEXIÓN DE EVENTOS (Listeners) ---
 
-    // Conectamos el botón "Verificar"
     btnVerificar.addEventListener('click', () => {
-        const nombre = inputNombre.value;
+        const nombre = inputNombreCliente.value; // Leemos el nombre del CLIENTE del input
         const monto = parseInt(inputMonto.value, 10);
         pResultado.textContent = verificarFinanciamiento(nombre, monto);
     });
 
-    // Conectamos el botón "Consultar"
     btnConsultar.addEventListener('click', () => {
-        const nombre = inputNombre.value;
+        const nombre = inputNombreCliente.value; // Leemos el nombre del CLIENTE del input
         pResultado.textContent = consultarUsuario(nombre);
     });
 
-    // Conectamos el botón "Listar"
     btnListar.addEventListener('click', () => {
         pResultado.textContent = listarUsuarios();
     });
 
-    // Conectamos el botón "Limpiar"
     btnLimpiar.addEventListener('click', () => {
         limpiarCampos();
     });
 
+    btnLogout.addEventListener('click', () => {
+        // Borramos la sesión del empleado
+        sessionStorage.removeItem('sesionActiva');
+        // Lo mandamos de regreso al login
+        window.location.href = 'index.html';
+    });
+
     // --- 7. INICIALIZACIÓN ---
-    // Al cargar la página, nos aseguramos de que los datos estén en Local Storage
-    inicializarBaseDeDatos();
+    // Damos la bienvenida al EMPLEADO
+    spanWelcome.textContent = `¡Hola, ${nombreEmpleado}!`;
 });

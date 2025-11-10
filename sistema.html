@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script>
+        const sesion = JSON.parse(sessionStorage.getItem('sesionActiva'));
+        if (!sesion || !sesion.logeado) {
+            // Si no hay sesión, lo regresamos al login
+            window.location.href = 'index.html';
+        }
+    </script>
+    <title>Gestora Vehicular - Sistema de Evaluación</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <h1>Sistema de Evaluación de Crédito</h1>
+            <div class="header-user">
+                <span id="welcome-user"></span> 
+                <button id="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div class="imagen-contenedor">
+            <img src="Ford-83.jpg" alt="Foto de camioneta Ford">
+        </div>
+
+        <div class="controles">
+            <div class="campo">
+                <label for="nombre">Nombre del Cliente a evaluar:</label>
+                <input type="text" id="nombre" placeholder="Escribe juan, maria o pedro">
+            </div>
+            
+            <div class="campo">
+                <label for="monto">Monto solicitado:</label>
+                <input type="number" id="monto" placeholder="Ej: 15000">
+            </div>
+
+            <div class="botones-grid">
+                <button id="btn-verificar">Verificar Cliente</button>
+                <button id="btn-consultar">Consultar Cliente</button>
+                <button id="btn-listar">Listar Clientes</button>
+                <button id="btn-limpiar">Limpiar</button>
+            </div>
+        </div>
+
+        <div class="resultado-contenedor">
+            <p id="resultado">Resultado aparecerá aquí</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

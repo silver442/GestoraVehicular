@@ -1,14 +1,72 @@
+/* =========================================== */
+/* ESTILOS GLOBALES Y LOGIN (para index.html)  */
+/* =========================================== */
+
 /* Configuración básica del cuerpo */
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f2f5;
     color: #333;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 20px;
-    min-height: 100vh;
+    margin: 0;
+    padding: 0;
 }
+
+/* Contenedor del Login */
+.login-container {
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 350px;
+    /* Centrado (requiere estilos en 'body') */
+    margin: 10vh auto;
+}
+
+.login-container h1 {
+    margin-bottom: 0.5rem;
+    color: #004a99;
+}
+
+.login-container p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.login-container input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.login-container button {
+    width: 95%;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+.login-container button:hover {
+    background-color: #218838;
+}
+
+#login-error {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+    height: 1em; /* Espacio reservado para el error */
+}
+
+/* =========================================== */
+/* ESTILOS DEL SISTEMA (para sistema.html)     */
+/* =========================================== */
 
 /* El contenedor principal de la aplicación */
 .container {
@@ -18,14 +76,50 @@ body {
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     overflow: hidden; /* Para que la imagen respete los bordes */
+    margin: 20px auto; /* Centrado */
 }
 
-h1 {
-    text-align: center;
-    padding: 15px;
-    background-color: #004a99; /* Un azul corporativo */
+/* Encabezado de la app (para sistema.html) */
+.header {
+    display: flex;
+    justify-content: space-between; /* Alinea H1 a la izq, y el resto a la der */
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #004a99;
     color: white;
+}
+
+.header h1 {
     margin: 0;
+    padding: 0;
+    background-color: transparent;
+    font-size: 1.5em;
+    color: white; /* Asegura el color */
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre el nombre y el botón */
+}
+
+.header-user span {
+    font-weight: bold;
+}
+
+/* Estilo del botón de logout */
+#btn-logout {
+    padding: 8px 12px;
+    background: #dc3545; /* Rojo */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+#btn-logout:hover {
+    background: #c82333;
 }
 
 /* Contenedor de la imagen */
@@ -96,12 +190,16 @@ button {
 }
 
 /* Color para los otros botones */
-#btn-consultar, #btn-listar, #btn-limpiar {
+#btn-consultar,
+#btn-listar,
+#btn-limpiar {
     background-color: #6c757d; /* Gris */
     color: white;
 }
 
-#btn-consultar:hover, #btn-listar:hover, #btn-limpiar:hover {
+#btn-consultar:hover,
+#btn-listar:hover,
+#btn-limpiar:hover {
     background-color: #5a6268;
 }
 
