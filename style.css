@@ -2,7 +2,6 @@
 /* ESTILOS GLOBALES Y LOGIN (para index.html)  */
 /* =========================================== */
 
-/* Configuración básica del cuerpo */
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f2f5;
@@ -11,7 +10,7 @@ body {
     padding: 0;
 }
 
-/* Contenedor del Login */
+/* Contenedor del Login  */
 .login-container {
     padding: 2rem;
     background: #fff;
@@ -19,201 +18,171 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     text-align: center;
     width: 350px;
-    /* Centrado (requiere estilos en 'body') */
     margin: 10vh auto;
 }
+.login-container h1 { margin-bottom: 0.5rem; color: #004a99; }
+.login-container p { margin-bottom: 1.5rem; font-size: 1.1em; color: #333; }
+.login-container input { width: 90%; padding: 10px; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+.login-container button { width: 95%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.1em; }
+.login-container button:hover { background-color: #218838; }
+#login-error { color: red; margin-top: 10px; font-weight: bold; height: 1em; }
 
-.login-container h1 {
-    margin-bottom: 0.5rem;
-    color: #004a99;
-}
-
-.login-container p {
-    margin-bottom: 1.5rem;
-    font-size: 1.1em;
-    color: #333;
-}
-
-.login-container input {
-    width: 90%;
-    padding: 10px;
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.login-container button {
-    width: 95%;
-    padding: 12px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1.1em;
-}
-
-.login-container button:hover {
-    background-color: #218838;
-}
-
-#login-error {
-    color: red;
-    margin-top: 10px;
-    font-weight: bold;
-    height: 1em; /* Espacio reservado para el error */
-}
 
 /* =========================================== */
 /* ESTILOS DEL SISTEMA (para sistema.html)     */
 /* =========================================== */
 
-/* El contenedor principal de la aplicación */
+/* Contenedor principal de la aplicación */
 .container {
     width: 90%;
-    max-width: 1000px; /* Igual que el tamaño de tu imagen */
+    max-width: 1200px; 
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    overflow: hidden; /* Para que la imagen respete los bordes */
-    margin: 20px auto; /* Centrado */
+    overflow: hidden;
+    margin: 20px auto;
 }
 
-/* Encabezado de la app (para sistema.html) */
+/* Encabezado de la app */
 .header {
     display: flex;
-    justify-content: space-between; /* Alinea H1 a la izq, y el resto a la der */
+    justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
+    padding: 10px 20px;
     background-color: #004a99;
     color: white;
+    flex-wrap: wrap; 
 }
+.header h1 { margin: 0; padding: 0; background-color: transparent; font-size: 1.5em; color: white; }
 
-.header h1 {
-    margin: 0;
-    padding: 0;
-    background-color: transparent;
-    font-size: 1.5em;
-    color: white; /* Asegura el color */
-}
-
-.header-user {
+/* Navegación */
+.header-nav {
     display: flex;
-    align-items: center;
-    gap: 15px; /* Espacio entre el nombre y el botón */
+    gap: 5px; 
+    margin: 5px 0; 
 }
-
-.header-user span {
+.nav-button {
+    padding: 8px 15px;
+    font-size: 0.9em;
     font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #0060c0;
+    color: white;
+    transition: background-color 0.2s ease;
 }
+.nav-button:hover { background-color: #007bff; }
+.nav-button.active { background-color: #28a745; } 
 
-/* Estilo del botón de logout */
-#btn-logout {
+/* Info de Usuario y Logout */
+.header-user { display: flex; align-items: center; gap: 10px; }
+.nav-button-logout {
     padding: 8px 12px;
-    background: #dc3545; /* Rojo */
+    background: #dc3545; 
     color: white;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.9em;
+    margin-left: 10px;
 }
+.nav-button-logout:hover { background: #c82333; }
 
-#btn-logout:hover {
-    background: #c82333;
-}
 
-/* Contenedor de la imagen */
-.imagen-contenedor {
-    width: 100%;
-    height: 500px; /* Alto fijo como en tu app de Prolog */
-    background-color: #000;
-}
-
-.imagen-contenedor img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Esto evita que la imagen se deforme */
-}
-
-/* Contenedor de los inputs y botones */
-.controles {
-    padding: 20px;
+/* Contenido principal */
+#main-content {
+    padding: 0; 
+    min-height: 550px;
     background-color: #fdfdfd;
 }
 
-/* Estilo para los campos (label + input) */
-.campo {
-    margin-bottom: 15px;
+.imagen-contenedor-full {
+    width: 100%;
+    height: 550x; 
+    background-color: #000;
+}
+.imagen-contenedor-full img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.campo label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+/* Estilos generales para el contenido de las vistas (Formularios, Listas, etc.) */
+.vista-content {
+    max-width: 800px; 
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+.vista-content h2 {
+    text-align: center;
+    color: #004a99;
+    margin-bottom: 25px;
+    font-size: 1.8em;
 }
 
-.campo input {
-    width: calc(100% - 20px); /* 100% menos el padding */
+/* Controles de las vistas (formularios, etc.) */
+.controles-vista {
+    padding: 10px 0;
+}
+.campo { margin-bottom: 15px; }
+.campo label { display: block; margin-bottom: 5px; font-weight: bold; }
+.campo input[type="text"],
+.campo input[type="number"],
+.campo select {
+    width: calc(100% - 22px); 
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1em;
 }
 
-/* Cuadrícula para los botones */
-.botones-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Dos columnas */
-    gap: 10px; /* Espacio entre botones */
-    margin-top: 20px;
-}
-
-/* Estilo de los botones */
-button {
+/* Botón primario de las vistas */
+.btn-primary {
     padding: 12px;
     font-size: 1em;
     font-weight: bold;
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    background-color: #28a745;
+    color: white;
     transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
 }
+.btn-primary:hover { background-color: #218838; }
 
-/* Color específico para el botón principal */
-#btn-verificar {
-    background-color: #28a745; /* Verde */
-    color: white;
-}
-
-#btn-verificar:hover {
-    background-color: #218838;
-}
-
-/* Color para los otros botones */
-#btn-consultar,
-#btn-listar,
-#btn-limpiar {
-    background-color: #6c757d; /* Gris */
-    color: white;
-}
-
-#btn-consultar:hover,
-#btn-listar:hover,
-#btn-limpiar:hover {
-    background-color: #5a6268;
-}
-
-/* Contenedor del resultado */
-.resultado-contenedor {
-    padding: 20px;
+/* Contenedor de resultados */
+.resultado-contenedor-vista {
+    padding: 15px;
+    margin-top: 20px;
     background-color: #e9ecef;
-    border-top: 1px solid #ddd;
+    border-radius: 4px;
+    border: 1px solid #ddd;
 }
-
-#resultado {
+#resultadoVerificar, #resultadoConsulta, #resultadoAlta {
     margin: 0;
     font-size: 1.1em;
     font-weight: bold;
     color: #004a99;
     text-align: center;
 }
+
+/* Estilos para la tabla de listar clientes (sin cambios) */
+.tabla-clientes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.tabla-clientes th,
+.tabla-clientes td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.tabla-clientes th { background-color: #f2f2f2; font-weight: bold; }
+.tabla-clientes tr:nth-child(even) { background-color: #f9f9f9; }
+.tabla-clientes tr:hover { background-color: #f1f1f1; }
