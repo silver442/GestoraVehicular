@@ -6,7 +6,7 @@ const Vistas = {
     // VISTA "INICIO" (Solo la imagen)
     inicio: `
         <div class="imagen-contenedor-full">
-            <img src="Ford-83.jpg" alt="Foto de camioneta Ford">
+            <img src="img/Ford-83.jpg" alt="Foto de camioneta Ford">
         </div>
     `,
 
