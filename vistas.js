@@ -14,21 +14,32 @@ const Vistas = {
     evaluar: `
         <div class="vista-content">
             <div class="controles-vista">
-                <h2>Evaluación de Crédito</h2>
+                <h2>Evaluación de Crédito (Nuevo Solicitante)</h2>
+                
                 <div class="campo">
-                    <label for="nombreClienteEvaluar">Nombre del Cliente a evaluar:</label>
-                    <input type="text" id="nombreClienteEvaluar" placeholder="Escribe juan, maria o pedro">
+                    <label for="evalNombre">Nombre del Solicitante:</label>
+                    <input type="text" id="evalNombre" placeholder="Ej: Ana López">
+                </div>
+
+                <div class="campo">
+                    <label for="evalSalario">Salario Mensual ($):</label>
+                    <input type="number" id="evalSalario" placeholder="Ej: 8500">
+                </div>
+
+                <div class="campo">
+                    <label for="evalGastos">Gastos Mensuales Fijos ($):</label>
+                    <input type="number" id="evalGastos" placeholder="Ej: 3000">
                 </div>
                 
                 <div class="campo">
-                    <label for="montoSolicitado">Monto solicitado:</label>
-                    <input type="number" id="montoSolicitado" placeholder="Ej: 15000">
+                    <label for="evalMonto">Monto Solicitado ($):</label>
+                    <input type="number" id="evalMonto" placeholder="Ej: 50000">
                 </div>
 
-                <button id="btn-verificar-cliente-vista" class="btn-primary">Verificar Crédito</button>
+                <button id="btn-calcular-oferta-vista" class="btn-primary">Calcular Oferta</button>
             </div>
-            <div class="resultado-contenedor-vista">
-                <p id="resultadoVerificar">Resultado aparecerá aquí</p>
+            <div class="resultado-contenedor-vista" id="resultadoEvaluacion">
+                <p>La oferta de financiamiento aparecerá aquí</p>
             </div>
         </div>
     `,
